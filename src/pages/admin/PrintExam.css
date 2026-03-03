@@ -1,0 +1,275 @@
+.print-exam-page {
+    background-color: #f1f1f1;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.print-exam-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #475569;
+    font-size: 0.875rem;
+}
+
+.print-exam-content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Paper Container */
+.paper-container {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.paper-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #000;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.paper-header-left h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #000;
+}
+
+.paper-header-left p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.user-info-fields {
+    margin-top: 20px;
+}
+
+.info-field {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.field-label {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.field-line {
+    border-bottom: 1px dotted #999;
+    flex: 1;
+    height: 1px;
+    margin-bottom: 4px;
+}
+
+.paper-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.exam-id-badge {
+    background: #000;
+    color: #fff;
+    padding: 8px 15px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.logo-placeholder {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Questions List */
+.print-questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.print-question-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+.question-box-header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.question-box-body {
+    padding: 20px;
+}
+
+.print-q-text {
+    margin-top: 10px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1e293b;
+}
+
+.print-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+}
+
+.print-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.print-radio-circle {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #64748b;
+    border-radius: 50%;
+}
+
+.print-option-label {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+/* Sidebar */
+.print-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 0;
+}
+
+.options-dropdown {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-print-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: #008000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-print-action:hover {
+    background: #006400;
+}
+
+.related-tasks {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.related-tasks h4 {
+    margin: 0 0 15px 0;
+    color: #999;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.related-task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.task-icon {
+    color: #94a3b8;
+}
+
+.task-info h5 {
+    margin: 0;
+    color: #2563eb;
+    font-size: 0.9rem;
+}
+
+.task-info p {
+    margin: 2px 0 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Print Specific */
+@media print {
+    .print-exam-page {
+        padding: 0;
+        background: white;
+    }
+
+    .print-sidebar,
+    .print-exam-header-nav,
+    .close-preview-btn {
+        display: none !important;
+    }
+
+    .print-exam-content {
+        display: block;
+        max-width: 100%;
+    }
+
+    .paper-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .print-question-box {
+        page-break-inside: avoid;
+    }
+}

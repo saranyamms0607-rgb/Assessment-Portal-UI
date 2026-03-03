@@ -1,0 +1,542 @@
+.registration-overlay {
+    min-height: 100vh;
+    background: #fdfbf7;
+    /* Very light cream/white */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.registration-card {
+    background: white;
+    width: 100%;
+    max-width: 1000px;
+    /* Wider for split */
+    height: 100vh;
+    /* Full height or constrained? Let's go with constraint for desktop */
+    max-height: 700px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    /* Softer shadow */
+    display: flex;
+    overflow: hidden;
+}
+
+/* LEFT SIDE - EXAM INFO */
+.reg-card-left {
+    flex: 1;
+    background: var(--brand-maroon);
+    color: var(--brand-cream);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circles */
+.reg-card-left::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.reg-card-left::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.reg-brand-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+}
+
+.reg-logo-symbol {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+.reg-logo-text {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    /* Make it white to match the maroon background */
+}
+
+.reg-exam-title-group h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.reg-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.reg-info-icon {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reg-info-text strong {
+    display: block;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.reg-info-text span {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* RIGHT SIDE - FORM */
+.reg-card-right {
+    flex: 1.2;
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+}
+
+.reg-form-header {
+    margin-bottom: 2rem;
+}
+
+.reg-form-header h2 {
+    font-size: 1.8rem;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.reg-form-header p {
+    color: #6b7280;
+}
+
+.reg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 14px 16px;
+    padding-left: 46px;
+    /* Space for icon */
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #fff;
+    color: #111827;
+}
+
+.input-container input:focus {
+    border-color: var(--brand-maroon);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(101, 43, 50, 0.1);
+}
+
+.input-container input:valid {
+    border-color: #d1d5db;
+}
+
+/* Success state if needed later */
+.input-container.valid input {
+    border-color: #10b981;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    transition: color 0.2s;
+}
+
+.input-container input:focus+.input-icon {
+    color: var(--brand-maroon);
+}
+
+.btn-start-exam {
+    margin-top: 1.5rem;
+    padding: 16px;
+    background: var(--brand-maroon);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 10px 20px rgba(101, 43, 50, 0.2);
+}
+
+.btn-start-exam:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-start-exam:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(101, 43, 50, 0.3);
+}
+
+.btn-start-exam:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+    .registration-card {
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+        max-width: 500px;
+        margin: 20px auto;
+        border-radius: 16px;
+    }
+
+    .reg-card-left {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .reg-brand-container {
+        align-items: center;
+    }
+
+    .reg-info-item {
+        justify-content: center;
+    }
+
+    .reg-card-right {
+        padding: 2.5rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-overlay {
+        padding: 10px;
+        background: white;
+        /* Simpler on mobile */
+    }
+
+    .registration-card {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+    }
+
+    .reg-exam-title-group h1 {
+        font-size: 1.75rem;
+    }
+
+    .reg-card-right {
+        padding: 2rem 1.5rem;
+    }
+
+    .reg-form-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+.availability-error-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #fef2f2;
+    border-left: 4px solid #ef4444;
+    border-radius: 8px;
+}
+
+.error-msg {
+    color: #dc2626 !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.form-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.reg-info-item.timing-warning {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 1rem;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.reg-info-item.timing-warning strong {
+    color: var(--brand-cream);
+}
+
+.reg-info-item.timing-warning span {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* RULES MODAL */
+.rules-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeInModal 0.3s ease;
+}
+
+.rules-modal-card {
+    background: white;
+    width: 95%;
+    max-width: 900px;
+    border-radius: 28px;
+    padding: 4.5rem 4rem;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.4);
+    animation: slideUpModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.rules-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.rules-icon-box {
+    width: 64px;
+    height: 64px;
+    background: var(--brand-maroon);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 20px rgba(101, 43, 50, 0.2);
+}
+
+.rules-header h3 {
+    font-size: 1.75rem;
+    color: #111827;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.rules-header p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    align-items: start;
+}
+
+.rules-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.rule-box {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    background: #fdfdfd;
+    border-radius: 16px;
+    border: 1px solid #f1f3f5;
+    transition: all 0.3s ease;
+}
+
+.rule-box:hover {
+    transform: translateX(5px);
+    background: #fff;
+    border-color: #e9ecef;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.rule-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-maroon);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.rule-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.rule-text span {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.rule-box.warning {
+    background: #fffbeb;
+    border-color: #fef3c7;
+}
+
+.rule-box.warning .rule-icon {
+    color: #d97706;
+}
+
+.rule-box.info {
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+.rule-box.info .rule-icon {
+    color: #2563eb;
+}
+
+.rules-footer {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-cancel-rules {
+    flex: 1;
+    padding: 14px;
+    background: #f3f4f6;
+    color: #4b5563;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-confirm-rules {
+    flex: 2;
+    padding: 14px;
+    background: var(--brand-maroon);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(101, 43, 50, 0.2);
+}
+
+.btn-confirm-rules:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(101, 43, 50, 0.3);
+    background: #5d1f23;
+}
+
+.btn-confirm-rules:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUpModal {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .rules-modal-card {
+        padding: 1.5rem;
+        height: 100%;
+        border-radius: 0;
+        max-height: none;
+        overflow-y: auto;
+    }
+
+    .rules-footer {
+        flex-direction: column-reverse;
+    }
+}

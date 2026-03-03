@@ -1,0 +1,161 @@
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.custom-modal-box {
+    background: var(--brand-cream, #faf3e0);
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(77, 25, 29, 0.2);
+    border: 1px solid rgba(77, 25, 29, 0.1);
+    animation: modalScale 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.custom-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--brand-maroon);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.custom-modal-close:hover {
+    opacity: 1;
+}
+
+.custom-modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.custom-modal-icon-wrapper {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.modal-icon-danger {
+    color: #ef4444;
+}
+
+.modal-icon-warning {
+    color: #f59e0b;
+}
+
+.modal-icon-info {
+    color: #3b82f6;
+}
+
+.custom-modal-title {
+    color: var(--brand-maroon);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.custom-modal-body {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.custom-modal-message {
+    color: #6d4a4d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.custom-modal-footer {
+    display: flex;
+    gap: 12px;
+}
+
+.custom-modal-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-modal-btn-secondary {
+    background: white;
+    color: var(--brand-maroon);
+    border: 1px solid var(--gray-300);
+}
+
+.custom-modal-btn-secondary:hover {
+    background: #f8fafc;
+}
+
+.btn-confirm-primary {
+    background: var(--brand-maroon);
+    color: var(--brand-cream);
+    border: none;
+}
+
+.btn-confirm-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-confirm-danger {
+    background: #ef4444;
+    color: white;
+    border: none;
+}
+
+.btn-confirm-danger:hover {
+    background: #dc2626;
+}
+
+.btn-confirm-warning {
+    background: #f59e0b;
+    color: white;
+    border: none;
+}
+
+.btn-confirm-warning:hover {
+    background: #d97706;
+}
