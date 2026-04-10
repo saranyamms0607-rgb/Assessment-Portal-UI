@@ -21,7 +21,8 @@ const Candidates = () => {
 
     const [formData, setFormData] = useState({
         email: '',
-        full_name: '',
+        first_name: '',
+        last_name: '',
         phone: '',
         section: '',
     });
@@ -99,7 +100,8 @@ const Candidates = () => {
     const resetForm = () => {
         setFormData({
             email: '',
-            full_name: '',
+            first_name: '',
+            last_name: '',
             phone: '',
             section: '',
         });
@@ -113,7 +115,8 @@ const Candidates = () => {
             setSelectedCandidate(candidate);
             setFormData({
                 email: candidate.email || '',
-                full_name: candidate.full_name || '',
+                first_name: candidate.first_name || '',
+                last_name: candidate.last_name || '',
                 phone: candidate.phone || '',
                 section: candidate.section || '',
             });
@@ -147,7 +150,9 @@ const Candidates = () => {
             const payload = {
                 email: formData.email,
                 phone: formData.phone,
-                full_name: formData.full_name,
+                first_name: formData.first_name,
+                last_name: formData.last_name,
+                full_name: `${formData.first_name} ${formData.last_name}`.trim(),
                 section: formData.section || null,
             };
 
@@ -413,14 +418,24 @@ const Candidates = () => {
                         <form onSubmit={handleSubmit}>
                             <div className="modal-body">
                                 <div className="form-grid">
-                                    <div className="form-field form-group-full">
-                                        <label>Full Name</label>
+                                    <div className="form-field">
+                                        <label>First Name</label>
                                         <input
                                             type="text"
                                             required
-                                            value={formData.full_name}
-                                            onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                                            placeholder="John Doe"
+                                            value={formData.first_name}
+                                            onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
+                                            placeholder="John"
+                                        />
+                                    </div>
+                                    <div className="form-field">
+                                        <label>Last Name</label>
+                                        <input
+                                            type="text"
+                                            required
+                                            value={formData.last_name}
+                                            onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
+                                            placeholder="Doe"
                                         />
                                     </div>
                                     <div className="form-field form-group-full">
